@@ -85,25 +85,15 @@
   cursor: default;
 }
 
-/* ---------- an event on a day, and the description that pops up ---------- */
-.cal-event {
-  position: relative;
-}
+/* ---------- an event on a day ---------- */
 .cal-chip {
   display: block;
-  width: 100%;
   min-height: 2.75rem;
   padding: 0.3rem 0.45rem 0.35rem;
   border-left: 3px solid var(--pour-gold);
   background: rgb(214 158 20 / 0.14);
   color: var(--foam);
   text-align: left;
-  transition: background-color 0.3s var(--ease-soft);
-}
-.cal-chip:hover,
-.cal-chip:focus-visible,
-.cal-chip[aria-expanded="true"] {
-  background: rgb(214 158 20 / 0.3);
 }
 .cal-chipTitle {
   display: block;
@@ -121,49 +111,8 @@
   font-size: 0.6875rem;
   color: var(--pour-gold-hi);
 }
-.cal-pop {
-  position: absolute;
-  z-index: 5;
-  top: calc(100% + 8px);
-  left: 0;
-  width: min(19rem, 70vw);
-  padding: 0.9rem 1rem 1rem;
-  border: 1px solid var(--pour-gold);
-  background: #0b0c0d;
-  box-shadow: 0 24px 50px -18px rgb(0 0 0 / 0.95);
-  text-align: left;
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition:
-    opacity 0.2s var(--ease-soft),
-    transform 0.2s var(--ease-soft),
-    visibility 0s 0.2s;
-  pointer-events: none;
-}
-/* the last columns open leftward, the last rows open upward, so the card stays on the board */
-.cal-event[data-col="5"] .cal-pop,
-.cal-event[data-col="6"] .cal-pop {
-  left: auto;
-  right: 0;
-}
-.cal-event[data-row="low"] .cal-pop {
-  top: auto;
-  bottom: calc(100% + 8px);
-  transform: translateY(4px);
-}
-.cal-chip:hover + .cal-pop,
-.cal-chip:focus-visible + .cal-pop,
-.cal-pop[data-open] {
-  visibility: visible;
-  opacity: 1;
-  transform: none;
-  transition-delay: 0s;
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .cal-pop,
-  .cal-chip,
   .cal-nav {
     transition: none;
   }

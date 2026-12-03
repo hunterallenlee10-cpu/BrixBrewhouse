@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import { EVENTS, type CalendarEvent } from "@/lib/data";
 import { HOURS } from "@/lib/hours";
@@ -16,26 +16,17 @@ const todayFormat = new Intl.DateTimeFormat("en-CA", { timeZone: HOURS.timezone,
 const readToday = () => todayFormat.format(new Date());
 
 /**
- * The month at a glance, driven by /data/events.json. Hover, focus or tap an
- * event and its description pops up. Phones get dots on the grid and the same
- * events written out underneath.
+ * The month at a glance, driven by /data/events.json: each event's name, and its
+ * time when there is one. Phones get dots on the grid and the same events
+ * written out underneath.
  */
 export function EventsCalendar() {
   // null while server rendering: the calendar opens on the month named in the data, then follows the real date
   const today = useSyncExternalStore(noop, readToday, () => null);
   const current = today && today.slice(0, 7) > EVENTS.month ? today.slice(0, 7) : EVENTS.month;
   const [ahead, setAhead] = useState(0);
-  const [open, setOpen] = useState<string | null>(null);
   const month = addMonths(current, ahead);
   const grid = monthGrid(month, EVENTS);
-  const base = useId();
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
 
   const dated = grid.flat().filter((c): c is NonNullable<typeof c> => !!c && EVENTS.events.some((e) => e.date === c.date));
 
@@ -90,32 +81,12 @@ export function EventsCalendar() {
                             ))}
                           </span>
                           <ul className="mt-1.5 hidden flex-col gap-1 md:flex">
-                            {cell.events.map((e) => {
-                              const id = `${base}-${cell.date}-${e.title}`;
-                              return (
-                                <li key={e.title} className="cal-event" data-col={c} data-row={r >= grid.length - 2 ? "low" : "high"}>
-                                  <button
-                                    type="button"
-                                    className="cal-chip"
-                                    aria-describedby={id}
-                                    aria-expanded={open === id}
-                                    onClick={() => setOpen((v) => (v === id ? null : id))}
-                                    onBlur={() => setOpen((v) => (v === id ? null : v))}
-                                  >
-                                    <span className="cal-chipTitle">{e.title}</span>
-                                    {e.time ? <span className="t-mono cal-chipTime">{e.time}</span> : null}
-                                  </button>
-                                  <span role="tooltip" id={id} className="cal-pop" data-open={open === id || undefined}>
-                                    <span className="t-mono block text-[0.6875rem] text-gold-hi">
-                                      {dayLabel(cell.date)}
-                                      {e.time ? ` · ${e.time}` : ""}
-                                    </span>
-                                    <span className="t-display mt-1 block text-[1.5rem] leading-none text-foam">{e.title}</span>
-                                    <span className="mt-2 block text-[0.95rem] leading-snug text-text-2">{e.description}</span>
-                                  </span>
-                                </li>
-                              );
-                            })}
+                            {cell.events.map((e) => (
+                              <li key={e.title} className="cal-chip">
+                                <span className="cal-chipTitle">{e.title}</span>
+                                {e.time ? <span className="t-mono cal-chipTime">{e.time}</span> : null}
+                              </li>
+                            ))}
                           </ul>
                         </>
                       ) : null}
@@ -149,7 +120,6 @@ function Agenda({ when, event }: { when: string; event: CalendarEvent }) {
         {event.time ? ` · ${event.time}` : ""}
       </p>
       <p className="t-display mt-1 text-[1.6rem] leading-none text-foam">{event.title}</p>
-      <p className="mt-1.5 text-[0.95rem] leading-snug text-text-2">{event.description}</p>
     </li>
   );
 }

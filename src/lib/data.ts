@@ -44,7 +44,7 @@ export const MENU = menu as unknown as {
   categories: { id: string; name: string; items: MenuItem[] }[];
 };
 
-export type CalendarEvent = { title: string; time?: string; description: string };
+export type CalendarEvent = { title: string; time?: string };
 export const EVENTS = events as {
   /** YYYY-MM the calendar opens on before the visitor's own date is known */
   month: string;

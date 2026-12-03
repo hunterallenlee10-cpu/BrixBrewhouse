@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HOURS, closureToday, formatTime, isGameNight, zonedNow, type Closure } from "@/lib/hours";
+import { HOURS, closureToday, earlyCloseToday, formatTime, isGameNight, zonedNow, type Closure, type EarlyClose } from "@/lib/hours";
 
 const ORDER = [1, 2, 3, 4, 5, 6, 0]; // Monday first, the way people read a week
 
@@ -9,11 +9,13 @@ const ORDER = [1, 2, 3, 4, 5, 6, 0]; // Monday first, the way people read a week
 export function HoursTable() {
   const [today, setToday] = useState(-1);
   const [closed, setClosed] = useState<Closure | undefined>();
+  const [early, setEarly] = useState<EarlyClose | undefined>();
   useEffect(() => {
     const tick = () => {
       const now = new Date();
       setToday(zonedNow(now).day);
       setClosed(closureToday(now));
+      setEarly(earlyCloseToday(now));
     };
     tick();
     const id = window.setInterval(tick, 60_000);
@@ -33,8 +35,12 @@ export function HoursTable() {
                 {on ? <span className="t-mono ml-3 align-[0.2em] text-[0.6875rem] text-gold-hi">Today</span> : null}
               </th>
               <td className={`tabular py-3 pr-3 text-right font-mono text-[0.95rem] ${on ? "text-foam" : "text-text-2"}`}>
-                {on && closed ? `Closed · ${closed.label}` : `${formatTime(h.open)} - ${formatTime(h.close)}`}
-                {isGameNight(d) && !(on && closed) ? <span className="t-mono mt-1 block text-[0.6875rem] text-gold-hi">{HOURS.gameNights!.short}</span> : null}
+                {on && closed ? `Closed · ${closed.label}` : `${formatTime(h.open)} - ${formatTime(on && early ? early.close : h.close)}`}
+                {on && early && !closed ? (
+                  <span className="t-mono mt-1 block text-[0.6875rem] text-gold-hi">Closing early · {early.label}</span>
+                ) : isGameNight(d) && !(on && closed) ? (
+                  <span className="t-mono mt-1 block text-[0.6875rem] text-gold-hi">{HOURS.gameNights!.short}</span>
+                ) : null}
               </td>
             </tr>
           );

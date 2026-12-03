@@ -7,7 +7,16 @@ export type DayHours = { day: number; label: string; open: string; close: string
 export type GameNights = { active: boolean; days: number[]; lastCall: string; short: string; note: string };
 /** A single calendar date (YYYY-MM-DD, venue time) the taproom is closed all day. */
 export type Closure = { date: string; label: string };
-export type HoursConfig = { timezone: string; holidayNote: string; days: DayHours[]; gameNights?: GameNights; closures?: Closure[] };
+/** A single date the taproom opens as usual but closes early ("HH:MM", venue time). Game-night late hours don't apply. */
+export type EarlyClose = { date: string; close: string; label: string };
+export type HoursConfig = {
+  timezone: string;
+  holidayNote: string;
+  days: DayHours[];
+  gameNights?: GameNights;
+  closures?: Closure[];
+  earlyCloses?: EarlyClose[];
+};
 
 export type Status =
   | { state: "open"; closesAt: string; day: number; label: string; lastCall?: boolean }
@@ -57,6 +66,11 @@ export const closureOn = (date: string, cfg: HoursConfig = HOURS) => cfg.closure
 /** The all-day closure in effect right now, if there is one. */
 export const closureToday = (now: Date, cfg: HoursConfig = HOURS) => closureOn(zonedDate(now, cfg.timezone), cfg);
 
+/** The early close on that date ("YYYY-MM-DD"), if there is one. */
+export const earlyCloseOn = (date: string, cfg: HoursConfig = HOURS) => cfg.earlyCloses?.find((c) => c.date === date);
+/** The early close in effect today, if there is one. */
+export const earlyCloseToday = (now: Date, cfg: HoursConfig = HOURS) => earlyCloseOn(zonedDate(now, cfg.timezone), cfg);
+
 /** True when that weekday (0 = Sunday) is a game night and game nights are switched on. */
 export const isGameNight = (day: number, cfg: HoursConfig = HOURS) => !!cfg.gameNights?.active && cfg.gameNights.days.includes(day);
 
@@ -105,9 +119,10 @@ export function getStatus(now: Date, cfg: HoursConfig = HOURS): Status {
   }
   if (closure) return nextOpen();
   const open = toMinutes(today.open);
-  // on a game night the bar pours until last call, past the usual close
-  const late = isGameNight(day, cfg) && toMinutes(cfg.gameNights!.lastCall) > toMinutes(today.close);
-  const closesAt = late ? cfg.gameNights!.lastCall : today.close;
+  const early = earlyCloseOn(date, cfg);
+  // on a game night the bar pours until last call, past the usual close (not on an early-close day)
+  const late = !early && isGameNight(day, cfg) && toMinutes(cfg.gameNights!.lastCall) > toMinutes(today.close);
+  const closesAt = early ? early.close : late ? cfg.gameNights!.lastCall : today.close;
   if (minutes >= open && minutes < toMinutes(closesAt)) {
     return { state: "open", closesAt, day, label: today.label, ...(late ? { lastCall: true } : {}) };
   }
