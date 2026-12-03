@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { addMonths, dayLabel, monthGrid, monthLabel } from "./calendar";
 
 const data = {
-  weekly: [{ title: "Taco Tuesday", weekday: "TUE" as const, description: "Tacos." }],
-  events: [{ title: "Trivia", date: "2026-11-17", time: "7 PM", description: "Teams of six." }],
+  weekly: [{ title: "Taco Tuesday", weekday: "TUE" as const }],
+  events: [{ title: "Trivia", date: "2026-11-17", time: "7 PM" }],
 };
 
 describe("calendar", () => {
