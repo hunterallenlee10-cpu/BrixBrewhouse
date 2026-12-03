@@ -125,6 +125,20 @@ describe("all-day closures", () => {
   });
 });
 
+describe("Christmas 2026", () => {
+  it("Dec 22 closes at 7 PM, Taco Tuesday or not", () => {
+    expect(statusText(getStatus(ny("2026-12-22T18:30:00", "-05:00")))).toEqual({ lead: "Open now", rest: "pouring until 7 PM" });
+    expect(statusText(getStatus(ny("2026-12-22T19:15:00", "-05:00")))).toEqual({ lead: "Closed", rest: "opens tomorrow 12 PM" });
+  });
+  it("Christmas Eve closes at 6 PM, game night or not, and next opens on the 26th", () => {
+    expect(statusText(getStatus(ny("2026-12-24T17:00:00", "-05:00")))).toEqual({ lead: "Open now", rest: "pouring until 6 PM" });
+    expect(statusText(getStatus(ny("2026-12-24T18:30:00", "-05:00")))).toEqual({ lead: "Closed", rest: "opens Saturday 12 PM" });
+  });
+  it("Christmas Day is closed all day", () => {
+    expect(statusText(getStatus(ny("2026-12-25T14:00:00", "-05:00")))).toEqual({ lead: "Closed for Christmas", rest: "opens tomorrow 12 PM" });
+  });
+});
+
 describe("weekSummary", () => {
   it("groups the real week", () => {
     expect(weekSummary()).toEqual([

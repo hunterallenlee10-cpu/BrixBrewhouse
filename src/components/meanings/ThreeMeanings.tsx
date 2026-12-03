@@ -17,7 +17,7 @@ const MEANINGS: { n: string; title: ReactNode; strip: string; body: ReactNode }[
     n: "02",
     title: "Brick",
     strip: "bg-brick bg-[url(/tex/brick.webp)] bg-[length:163px_auto] bg-[position:0_-1px]", // one course of brick, 12px tall
-    body: <>Saylorsburg, home to both owners, was the biggest supplier of brick in the country in 1894.</>,
+    body: <>Saylorsburg, home to both families, was the biggest supplier of brick in the country in 1894.</>,
   },
   {
     n: "03",
@@ -49,19 +49,24 @@ export function ThreeMeanings() {
         </ol>
 
         {/* the founders line */}
-        <div className="mt-[clamp(5rem,10vw,8rem)] grid items-end gap-12 md:grid-cols-[1.35fr_0.65fr] md:gap-16">
-          <blockquote className="t-serif pb-1 text-[clamp(2rem,4.6vw,4.1rem)] leading-[1.12] text-foam">
-            Joe Elias and Chris Pohorence met at their kids&rsquo; bus stop. Both had a passion for starting a brewery.{" "}
-            <span className="text-gold-hi">Brix is what happened next.</span>
+        <div className="mt-[clamp(5rem,10vw,8rem)] grid items-end gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-14">
+          <blockquote className="t-serif pb-1 text-[clamp(2rem,4.2vw,3.8rem)] leading-[1.12] text-foam">
+            Two families met at their kids&rsquo; bus stop. Joe Elias and Chris Pohorence both had a passion for starting a brewery.{" "}
+            <span className="text-gold-hi">Brix is what the four partners built next.</span>
           </blockquote>
           <PhotoSlot
-            label="Joe & Chris"
-            ratio="4 / 5"
+            label="the four partners"
+            ratio="4 / 3"
             tilt={1.5}
-            className="mx-auto w-[min(100%,320px)]"
+            className="mx-auto w-[min(100%,480px)]"
             photos={[
-              { src: "/img/real/joe-elias", alt: "Joe Elias, co-founder, smiling in a Brix cap and a red Brix Brewhouse T-shirt", width: 752, height: 868, position: "50% 0%" },
-              { src: "/img/real/chris-pohorence", alt: "Chris Pohorence, co-founder, hands on hips in front of the painted Brix sign", width: 900, height: 761, position: "38% 0%" },
+              {
+                src: "/img/real/four-partners",
+                alt: "The four partners of Brix Brewhouse in black Brix T-shirts, smiling in a selfie against the taproom's brick wall",
+                width: 1200,
+                height: 900,
+                position: "50% 30%",
+              },
             ]}
           />
         </div>

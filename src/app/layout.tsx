@@ -96,7 +96,17 @@ const jsonLd = [
       validThrough: c.date,
       opens: "00:00",
       closes: "00:00",
-    })),
+    })).concat(
+      // early closes: the usual opening time, the early close
+      (HOURS.earlyCloses ?? []).map((c) => ({
+        "@type": "OpeningHoursSpecification",
+        name: c.label,
+        validFrom: c.date,
+        validThrough: c.date,
+        opens: HOURS.days.find((d) => d.day === new Date(`${c.date}T12:00:00Z`).getUTCDay())!.open,
+        closes: c.close,
+      })),
+    ),
     sameAs: [SITE.instagram, SITE.facebook],
     hasMenu: `${SITE.url}/#kitchen`,
   },

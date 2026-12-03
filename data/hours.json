@@ -1,9 +1,14 @@
 {
-  "_note": "24-hour times, America/New_York. 0 = Sunday. Close times past midnight would use values over 24:00 (e.g. 25:00 = 1 AM). \"closures\" lists single dates (YYYY-MM-DD) the taproom is closed all day.",
+  "_note": "24-hour times, America/New_York. 0 = Sunday. Close times past midnight would use values over 24:00 (e.g. 25:00 = 1 AM). \"closures\" lists single dates (YYYY-MM-DD) the taproom is closed all day. \"earlyCloses\" lists single dates it opens as usual but closes early (\"close\" in 24-hour time).",
   "timezone": "America/New_York",
   "holidayNote": "Holiday hours may vary.",
   "closures": [
-    { "date": "2026-11-26", "label": "Thanksgiving" }
+    { "date": "2026-11-26", "label": "Thanksgiving" },
+    { "date": "2026-12-25", "label": "Christmas" }
+  ],
+  "earlyCloses": [
+    { "date": "2026-12-22", "close": "19:00", "label": "Holiday hours" },
+    { "date": "2026-12-24", "close": "18:00", "label": "Christmas Eve" }
   ],
   "gameNights": {
     "_note": "Primetime football nights. On these days last call replaces the usual close in the open/closed status. Set \"active\" to false when the season ends.",

@@ -28,7 +28,21 @@ export function BeerGarden() {
           </ul>
         </div>
         <div className="lg:col-span-5">
-          <PhotoSlot label="the beer garden" ratio="4 / 3" tilt={-2} className="mx-auto w-[min(100%,520px)]" />
+          <PhotoSlot
+            label="the beer garden ribbon cutting"
+            ratio="4 / 5"
+            tilt={-2}
+            className="mx-auto w-[min(100%,440px)]"
+            photos={[
+              {
+                src: "/img/real/beer-garden-ribbon-cutting",
+                alt: "The four partners in Brix T-shirts with giant red scissors, cutting the ribbon under a cedar arbor in the beer garden, with string lights, umbrellas and balloons overhead",
+                width: 1000,
+                height: 1333,
+                position: "50% 75%",
+              },
+            ]}
+          />
         </div>
       </div>
     </section>
