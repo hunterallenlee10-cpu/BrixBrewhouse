@@ -52,3 +52,13 @@ export function monthGrid(ym: string, data: CalendarData): (DayCell | null)[][] 
   while (cells.length % 7) cells.push(null);
   return Array.from({ length: cells.length / 7 }, (_, r) => cells.slice(r * 7, r * 7 + 7));
 }
+
+/**
+ * Dated events that sell tickets and haven't happened yet, soonest first.
+ * `today` ("YYYY-MM-DD") is null before the visitor's date is known: then every ticketed event counts.
+ */
+export function upcomingTicketed<E extends CalendarEvent & { date: string }>(events: E[], today: string | null): (E & { tickets: string })[] {
+  return events
+    .filter((e): e is E & { tickets: string } => !!e.tickets && (today === null || e.date >= today))
+    .sort((a, b) => a.date.localeCompare(b.date));
+}

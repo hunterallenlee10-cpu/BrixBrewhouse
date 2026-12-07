@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addMonths, dayLabel, monthGrid, monthLabel } from "./calendar";
+import { addMonths, dayLabel, monthGrid, monthLabel, upcomingTicketed } from "./calendar";
 
 const data = {
   weekly: [{ title: "Taco Tuesday", weekday: "TUE" as const }],
@@ -26,5 +26,16 @@ describe("calendar", () => {
     const days = monthGrid("2026-11", data).flat().filter((c) => c?.events.length);
     expect(days.map((c) => c!.date)).toEqual(["2026-11-03", "2026-11-10", "2026-11-17", "2026-11-24"]);
     expect(days[2]!.events.map((e) => e.title)).toEqual(["Taco Tuesday", "Trivia"]);
+  });
+  it("keeps ticketed events until their day has passed, soonest first", () => {
+    const events = [
+      { title: "New Year's Eve Party", date: "2026-12-31", tickets: "https://example.com/nye" },
+      { title: "Trivia", date: "2026-12-17" },
+      { title: "Brixmas", date: "2026-12-19", tickets: "https://example.com/brixmas" },
+    ];
+    expect(upcomingTicketed(events, null).map((e) => e.title)).toEqual(["Brixmas", "New Year's Eve Party"]);
+    expect(upcomingTicketed(events, "2026-12-19").map((e) => e.title)).toEqual(["Brixmas", "New Year's Eve Party"]);
+    expect(upcomingTicketed(events, "2026-12-20").map((e) => e.title)).toEqual(["New Year's Eve Party"]);
+    expect(upcomingTicketed(events, "2027-01-01")).toEqual([]);
   });
 });
