@@ -1,5 +1,5 @@
 {
-  "_note": "The events calendar. 'month' (YYYY-MM) is the month the calendar opens on until the visitor's own date takes over. 'weekly' repeats every week on that weekday (SUN, MON, TUE, WED, THU, FRI, SAT). 'events' are one-off dates (YYYY-MM-DD). 'time' is optional, written the way it should read (\"7 PM\").",
+  "_note": "The events calendar. 'month' (YYYY-MM) is the month the calendar opens on until the visitor's own date takes over. 'weekly' repeats every week on that weekday (SUN, MON, TUE, WED, THU, FRI, SAT). 'events' are one-off dates (YYYY-MM-DD). 'time' is optional, written the way it should read (\"7 PM\"). 'tickets' is optional: a ticket link (Square) for that event. Until its date has passed it gets a ticket card above the calendar and a Tickets link on its day.",
   "month": "2026-12",
   "weekly": [
     { "title": "Taco Tuesday", "weekday": "TUE" }
@@ -32,6 +32,6 @@
     { "date": "2026-12-27", "title": "Brian Roder", "time": "2-5 PM" },
     { "date": "2026-12-29", "title": "Kick the Keg" },
     { "date": "2026-12-30", "title": "Mike P.", "time": "5-8 PM" },
-    { "date": "2026-12-31", "title": "New Year's Eve Party" }
+    { "date": "2026-12-31", "title": "New Year's Eve Party", "tickets": "https://checkout.square.site/merchant/MLXTWD8PJZAE2/checkout/EWAETTH4RSRP45IBBQ3VXLHS" }
   ]
 }

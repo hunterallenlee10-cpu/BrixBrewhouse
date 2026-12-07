@@ -44,7 +44,8 @@ export const MENU = menu as unknown as {
   categories: { id: string; name: string; items: MenuItem[] }[];
 };
 
-export type CalendarEvent = { title: string; time?: string };
+/** `tickets`: where to buy tickets (a Square checkout link), for ticketed events */
+export type CalendarEvent = { title: string; time?: string; tickets?: string };
 export const EVENTS = events as {
   /** YYYY-MM the calendar opens on before the visitor's own date is known */
   month: string;

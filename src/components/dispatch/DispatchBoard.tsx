@@ -2,8 +2,9 @@ import { FacebookLogo, InstagramLogo } from "@phosphor-icons/react/dist/ssr";
 import { BayLabel } from "@/components/ui/primitives";
 import { SITE } from "@/lib/site";
 import { EventsCalendar } from "./EventsCalendar";
+import { TicketCards } from "./TicketCards";
 
-/** BAY 07. The month's events on a calendar. */
+/** BAY 07. Tickets for what's coming up, then the month's events on a calendar. */
 export function DispatchBoard() {
   return (
     <section id="dispatch" aria-labelledby="dispatch-title" className="section bg-black">
@@ -18,7 +19,7 @@ export function DispatchBoard() {
           <div className="lg:col-span-5 lg:pb-2">
             <p className="measure text-lg text-text-2">
               Live music, trivia, karaoke, open mic, watch parties and seasonal events.{" "}
-              <span className="hidden md:inline">Hover over an event to see what it is. </span>For last-minute changes, check Facebook.
+              For last-minute changes, check Facebook.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -42,6 +43,7 @@ export function DispatchBoard() {
             </div>
           </div>
         </header>
+        <TicketCards />
         <div className="mt-14">
           <EventsCalendar />
         </div>

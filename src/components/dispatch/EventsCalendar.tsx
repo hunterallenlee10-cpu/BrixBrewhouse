@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { CaretLeft, CaretRight } from "@phosphor-icons/react";
+import { ArrowUpRight, CaretLeft, CaretRight } from "@phosphor-icons/react";
 import { EVENTS, type CalendarEvent } from "@/lib/data";
 import { HOURS } from "@/lib/hours";
 import { WEEKDAYS, addMonths, dayLabel, monthGrid, monthLabel } from "@/lib/calendar";
@@ -14,6 +14,8 @@ const MONTHS_AHEAD = 2;
 const todayFormat = new Intl.DateTimeFormat("en-CA", { timeZone: HOURS.timezone, year: "numeric", month: "2-digit", day: "2-digit" });
 /** today's date at the brewery, "YYYY-MM-DD" */
 const readToday = () => todayFormat.format(new Date());
+/** today's date at the brewery; null while server rendering */
+export const useBreweryToday = () => useSyncExternalStore(noop, readToday, () => null);
 
 /**
  * The month at a glance, driven by /data/events.json: each event's name, and its
@@ -22,7 +24,7 @@ const readToday = () => todayFormat.format(new Date());
  */
 export function EventsCalendar() {
   // null while server rendering: the calendar opens on the month named in the data, then follows the real date
-  const today = useSyncExternalStore(noop, readToday, () => null);
+  const today = useBreweryToday();
   const current = today && today.slice(0, 7) > EVENTS.month ? today.slice(0, 7) : EVENTS.month;
   const [ahead, setAhead] = useState(0);
   const month = addMonths(current, ahead);
@@ -85,6 +87,13 @@ export function EventsCalendar() {
                               <li key={e.title} className="cal-chip">
                                 <span className="cal-chipTitle">{e.title}</span>
                                 {e.time ? <span className="t-mono cal-chipTime">{e.time}</span> : null}
+                                {e.tickets && !past ? (
+                                  <a href={e.tickets} target="_blank" rel="noopener noreferrer" className="t-mono cal-chipTickets">
+                                    Tickets
+                                    <ArrowUpRight aria-hidden size={12} weight="bold" />
+                                    <span className="sr-only">for {e.title} (opens Square checkout in a new tab)</span>
+                                  </a>
+                                ) : null}
                               </li>
                             ))}
                           </ul>
@@ -101,10 +110,12 @@ export function EventsCalendar() {
         {/* phones: the month written out, since the grid only has room for dots */}
         <ul className="mt-5 border-t border-foam/15 md:hidden">
           {EVENTS.weekly.map((e) => (
-            <Agenda key={e.title} when={`Every ${DAY_NAMES[WEEKDAYS.indexOf(e.weekday)]}`} event={e} />
+            <Agenda key={e.title} when={`Every ${DAY_NAMES[WEEKDAYS.indexOf(e.weekday)]}`} event={e} past={false} />
           ))}
           {dated.flatMap((c) =>
-            EVENTS.events.filter((e) => e.date === c.date).map((e) => <Agenda key={`${c.date}-${e.title}`} when={dayLabel(c.date)} event={e} />),
+            EVENTS.events.filter((e) => e.date === c.date).map((e) => (
+              <Agenda key={`${c.date}-${e.title}`} when={dayLabel(c.date)} event={e} past={today !== null && c.date < today} />
+            )),
           )}
         </ul>
       </div>
@@ -112,14 +123,28 @@ export function EventsCalendar() {
   );
 }
 
-function Agenda({ when, event }: { when: string; event: CalendarEvent }) {
+function Agenda({ when, event, past }: { when: string; event: CalendarEvent; past: boolean }) {
   return (
-    <li className="border-b border-foam/15 py-3.5">
-      <p className="t-mono text-[0.6875rem] text-gold-hi">
-        {when}
-        {event.time ? ` · ${event.time}` : ""}
-      </p>
-      <p className="t-display mt-1 text-[1.6rem] leading-none text-foam">{event.title}</p>
+    <li className="flex items-end justify-between gap-4 border-b border-foam/15 py-3.5">
+      <div>
+        <p className="t-mono text-[0.6875rem] text-gold-hi">
+          {when}
+          {event.time ? ` · ${event.time}` : ""}
+        </p>
+        <p className="t-display mt-1 text-[1.6rem] leading-none text-foam">{event.title}</p>
+      </div>
+      {event.tickets && !past ? (
+        <a
+          href={event.tickets}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="t-mono inline-flex h-11 shrink-0 items-center gap-1.5 bg-gold px-3.5 text-[0.68rem] font-bold text-black"
+        >
+          Tickets
+          <ArrowUpRight aria-hidden size={14} weight="bold" />
+          <span className="sr-only">for {event.title} (opens Square checkout in a new tab)</span>
+        </a>
+      ) : null}
     </li>
   );
 }
