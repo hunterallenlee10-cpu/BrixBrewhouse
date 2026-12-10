@@ -6,6 +6,7 @@ import { BrixGauge } from "@/components/nav/BrixGauge";
 import { MobileBar } from "@/components/nav/MobileBar";
 import { CapCursor } from "@/components/ui/CapCursor";
 import { Hero } from "@/components/hero/Hero";
+import { DispatchBoard } from "@/components/dispatch/DispatchBoard";
 import { ThreeMeanings } from "@/components/meanings/ThreeMeanings";
 import { OnTap } from "@/components/flight/OnTap";
 import { getLiveBeers } from "@/lib/tapSheet";
@@ -13,7 +14,6 @@ const BarTop = dynamic(() => import("@/components/bartop/BarTop").then((m) => m.
 const Kitchen = dynamic(() => import("@/components/kitchen/Kitchen").then((m) => m.Kitchen));
 const ElisLounge = dynamic(() => import("@/components/lounge/ElisLounge").then((m) => m.ElisLounge));
 const BeerGarden = dynamic(() => import("@/components/garden/BeerGarden").then((m) => m.BeerGarden));
-const DispatchBoard = dynamic(() => import("@/components/dispatch/DispatchBoard").then((m) => m.DispatchBoard));
 const Press = dynamic(() => import("@/components/press/Press").then((m) => m.Press));
 const Visit = dynamic(() => import("@/components/visit/Visit").then((m) => m.Visit));
 const Reviews = dynamic(() => import("@/components/reviews/Reviews").then((m) => m.Reviews));
@@ -37,6 +37,9 @@ export default async function Page() {
       <BrixGauge />
       <main id="main">
         <Hero />
+        {/* what's on comes first: it changes the most, and it is what regulars come back to check */}
+        <DispatchBoard />
+        <Threshold />
         <ThreeMeanings />
         <Threshold />
         <BarTop />
@@ -48,8 +51,6 @@ export default async function Page() {
         <ElisLounge />
         <Threshold />
         <BeerGarden />
-        <Threshold />
-        <DispatchBoard />
         <Threshold />
         <Press />
         <Threshold />

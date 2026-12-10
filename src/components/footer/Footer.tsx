@@ -54,6 +54,11 @@ export function Footer() {
                     {SITE.email}
                   </a>
                 </li>
+                <li>
+                  <a href={SITE.giftCards} target="_blank" rel="noopener noreferrer" className={link}>
+                    Buy an eGift card
+                  </a>
+                </li>
               </ul>
               <ul className="mt-2 flex gap-2">
                 <li>

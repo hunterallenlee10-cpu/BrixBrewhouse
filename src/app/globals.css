@@ -353,10 +353,10 @@ html.fonts-ready .wait-font {
 
 /* ---------- render rooms only as you approach them ----------
    Rooms below Three Meanings skip layout and paint until near the viewport
-   (Three Meanings itself stays out: the nav's ScrollTrigger measures it)
+   (the events room and Three Meanings stay out: they sit right under the hero, and the nav's ScrollTrigger measures the first)
    (they use IntersectionObserver, not ScrollTrigger, so estimated sizes are safe).
    `auto` remembers each room's real size once it has rendered. */
-#main > section:not(#top, #brix),
+#main > section:not(#top, #dispatch, #brix),
 body > footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 1100px;

@@ -17,6 +17,8 @@ export const SITE = {
     "https://maps.google.com/maps?q=128+PA-715+Brodheadsville+PA+18322&z=10&output=embed",
   instagram: "https://www.instagram.com/Brixbrewhouse",
   facebook: "https://www.facebook.com/p/Brix-Brewhouse-61577748595637/",
+  // eGift cards, sold through Square
+  giftCards: "https://app.squareup.com/gift/MLXTWD8PJZAE2/order",
   responsibility: "https://www.responsibility.org/",
   youtubeId: "SU_3pZM1ZmU",
   // the 3D tour Vivid Visuals made; their page embeds the SuperSplat scene (https://superspl.at/s?id=88ee6b2c)

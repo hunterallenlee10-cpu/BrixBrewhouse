@@ -1,10 +1,10 @@
 "use client";
 
-import { ForkKnife, MapPin, Phone } from "@phosphor-icons/react";
+import { ForkKnife, Gift, MapPin, Phone } from "@phosphor-icons/react";
 import { useSite } from "@/components/providers/SiteProvider";
 import { SITE } from "@/lib/site";
 
-/** Phones only: the three things a hungry person needs. Hidden behind the modal. */
+/** Phones only: the three things a hungry person needs, and gift cards. Hidden behind the modal. */
 export function MobileBar() {
   const { pour, scrollTo } = useSite();
   const hidden = pour.open;
@@ -35,6 +35,10 @@ export function MobileBar() {
       >
         <ForkKnife aria-hidden size={20} className="text-gold-hi" />
         Menu
+      </a>
+      <a href={SITE.giftCards} target="_blank" rel="noopener noreferrer" className={`${item} border-l border-line`} tabIndex={hidden ? -1 : 0}>
+        <Gift aria-hidden size={20} className="text-gold-hi" />
+        Gift Cards
       </a>
     </nav>
   );

@@ -2,16 +2,17 @@ import { FacebookLogo, InstagramLogo } from "@phosphor-icons/react/dist/ssr";
 import { BayLabel } from "@/components/ui/primitives";
 import { SITE } from "@/lib/site";
 import { EventsCalendar } from "./EventsCalendar";
+import { GiftCardStrip } from "./GiftCardStrip";
 import { TicketCards } from "./TicketCards";
 
-/** BAY 07. Tickets for what's coming up, then the month's events on a calendar. */
+/** BAY 01. Tickets for what's coming up, the month's events on a calendar, then gift cards. */
 export function DispatchBoard() {
   return (
     <section id="dispatch" aria-labelledby="dispatch-title" className="section bg-black">
       <div className="wrap">
         <header className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <BayLabel n="07">What&rsquo;s happening</BayLabel>
+            <BayLabel n="01">What&rsquo;s happening</BayLabel>
             <h2 id="dispatch-title" className="t-display mt-7 text-[clamp(3.4rem,7.4vw,7.2rem)] text-foam">
               Something&rsquo;s on every week.
             </h2>
@@ -47,6 +48,7 @@ export function DispatchBoard() {
         <div className="mt-14">
           <EventsCalendar />
         </div>
+        <GiftCardStrip />
       </div>
     </section>
   );

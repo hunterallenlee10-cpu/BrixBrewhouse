@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Gift } from "@phosphor-icons/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSite } from "@/components/providers/SiteProvider";
 import { whenIdle } from "@/lib/idle";
 import { TapHandleButton } from "@/components/ui/TapHandleButton";
+import { SITE } from "@/lib/site";
 import { NAV_LINKS } from "./sections";
 
 export function Nav() {
@@ -16,7 +18,7 @@ export function Nav() {
     let st: ScrollTrigger | null = null;
     const cancel = whenIdle(() => {
       st = ScrollTrigger.create({
-        trigger: "#brix",
+        trigger: "#dispatch",
         start: "top 60%",
         end: "max",
         onToggle: (self) => setSolid(self.isActive),
@@ -60,7 +62,19 @@ export function Nav() {
             </li>
           ))}
         </ul>
-        <TapHandleButton size="sm" className="hidden sm:inline-flex" />
+        <div className="hidden shrink-0 items-center gap-3 sm:flex">
+          <a
+            href={SITE.giftCards}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="t-mono inline-flex h-11 items-center gap-2 whitespace-nowrap border border-gold px-3 text-[0.72rem] text-gold-hi transition-colors hover:bg-gold hover:text-black"
+          >
+            <Gift aria-hidden size={18} />
+            Gift Cards
+            <span className="sr-only">(opens Square in a new tab)</span>
+          </a>
+          <TapHandleButton size="sm" />
+        </div>
       </nav>
     </header>
   );

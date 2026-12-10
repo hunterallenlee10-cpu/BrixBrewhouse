@@ -27,7 +27,7 @@ export function ElisLounge() {
       <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-10">
         {/* story */}
         <div className="lg:col-span-7">
-          <BayLabel n="05">Eli&rsquo;s Lounge / Private events</BayLabel>
+          <BayLabel n="06">Eli&rsquo;s Lounge / Private events</BayLabel>
           <h2 id="lounge-title" className="mt-7">
             <span className="t-display block text-[clamp(3.6rem,10.5vw,9.5rem)] text-foam">Eli&rsquo;s Lounge.</span>
             <span className="t-serif mt-2 block pb-2 text-[clamp(2.6rem,7vw,6rem)] leading-[1.1] text-gold-hi">Built by Joe Elias Sr.</span>
