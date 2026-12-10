@@ -12,7 +12,7 @@ export function Kitchen() {
       <div className="wrap">
         <div className="kit-intro">
           <div className="kit-introText">
-            <BayLabel n="04">The kitchen</BayLabel>
+            <BayLabel n="05">The kitchen</BayLabel>
             <h2 id="kitchen-title" className="t-display mt-6 text-[clamp(3.6rem,10vw,8.5rem)] leading-[0.84] text-foam">
               John&rsquo;s
               <br />

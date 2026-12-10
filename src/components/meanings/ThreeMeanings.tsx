@@ -27,12 +27,12 @@ const MEANINGS: { n: string; title: ReactNode; strip: string; body: ReactNode }[
   },
 ];
 
-/** BAY 01: one name, three meanings, side by side. */
+/** BAY 02: one name, three meanings, side by side. */
 export function ThreeMeanings() {
   return (
     <section id="brix" aria-labelledby="brix-title" className="section bg-black">
       <div className="wrap">
-        <BayLabel n="01">Three meanings of Brix</BayLabel>
+        <BayLabel n="02">Three meanings of Brix</BayLabel>
         <h2 id="brix-title" className="t-serif mt-4 max-w-[24ch] text-[clamp(1.6rem,3.4vw,2.8rem)] text-text-2">
           One name, three ways in. <span className="text-foam">Every brick of it is true.</span>
         </h2>

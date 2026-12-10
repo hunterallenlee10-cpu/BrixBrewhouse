@@ -201,7 +201,7 @@ Square by default: buttons, frames, sheets, inputs and the modal have 0 radius a
 - Photographed (generated, blank) caps cut out to alpha, 6 colours, with the stamped figure in stencil. The flip side is the liner raster with a cream liner disc carrying "LOG 0n", the story, and the credit. Each is a real toggle button whose accessible name holds the full story.
 
 ### Navigation
-- Fixed top bar: logo badge, mono links (On Tap, Menu, Eli's Lounge, Events, Visit), a sound toggle and the Tap Handle. The Brix Gauge (a refractometer scale, 0-20 °Bx) on the right edge shows scroll progress and doubles as room navigation. On phones, a fixed bottom bar offers Call, Directions and Menu.
+- Fixed top bar: logo badge, mono links (Events, On Tap, Menu, Eli's Lounge, Visit), a Gift Cards link (Square), a sound toggle and the Tap Handle. The Brix Gauge (a refractometer scale, 0-20 °Bx) on the right edge shows scroll progress and doubles as room navigation. On phones, a fixed bottom bar offers Call, Directions, Menu and Gift Cards.
 
 ## Do's and Don'ts
 

@@ -99,7 +99,7 @@ export function FlightBuilder({ beers = TAPS.beers, source = "file", featuredId 
       <div className="wrap">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <BayLabel n="03">On tap</BayLabel>
+            <BayLabel n="04">On tap</BayLabel>
             <h2 id="on-tap-title" className="t-display mt-4 text-[clamp(3.6rem,10vw,9rem)] text-foam">
               Build your flight
             </h2>

@@ -11,7 +11,7 @@ export function BeerGarden() {
     <section id="garden" aria-labelledby="garden-title" className="section bg-ink-0">
       <div className="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <BayLabel n="06">The beer garden</BayLabel>
+          <BayLabel n="07">The beer garden</BayLabel>
           <h2 id="garden-title" className="t-display mt-7 text-[clamp(3.4rem,8.4vw,8rem)] text-foam">
             Take it <span className="text-gold-hi">outside.</span>
           </h2>
