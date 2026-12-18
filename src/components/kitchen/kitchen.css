@@ -92,6 +92,7 @@
 }
 .kit-chalkLine,
 .kit-chalkNote,
+.kit-chalkItem,
 .kit-taco {
   font-family: var(--font-chalk);
   -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
@@ -104,6 +105,7 @@
 }
 .kit-drawn .kit-chalkLine,
 .kit-drawn .kit-chalkNote,
+.kit-drawn .kit-chalkItem,
 .kit-drawn .kit-taco {
   -webkit-mask-position: 0 0;
   mask-position: 0 0;
@@ -116,6 +118,38 @@
   text-shadow: 0 0 1px rgb(255 255 255 / 0.5), 0 0 10px rgb(255 255 255 / 0.08);
   transform: rotate(-0.6deg);
   margin-left: 0.3rem;
+}
+/* the day's specials from the owners' sheet: a chalk list, dish on the left, price on the right */
+.kit-chalkList {
+  margin: 0.2rem 0 0 0.3rem;
+  display: grid;
+  gap: 0.5rem;
+  transform: rotate(-0.4deg);
+}
+.kit-chalkItem {
+  display: block;
+  font-size: clamp(1.3rem, 2.3vw, 1.55rem);
+  line-height: 1.15;
+  font-weight: 500;
+  color: #fbf8ef;
+  text-shadow: 0 0 1px rgb(255 255 255 / 0.5), 0 0 10px rgb(255 255 255 / 0.08);
+}
+.kit-chalkItemRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.kit-chalkPrice {
+  flex: none;
+  color: rgb(240 191 69 / 0.95);
+}
+.kit-chalkItemNote {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: rgb(244 240 230 / 0.7);
 }
 .kit-chalkNote {
   margin-top: 0.15rem;

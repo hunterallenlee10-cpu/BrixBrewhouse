@@ -1,10 +1,13 @@
-import { MENU, price } from "@/lib/data";
+import { MENU, price, type MenuItem } from "@/lib/data";
 import { FOOD_PHOTOS, FoodPicture, STRIP } from "./foodPhotos";
 
-const itemFor = (key: string) => MENU.categories.flatMap((c) => c.items).find((i) => i.image === key);
-
-/** "From John's Chef Table": the strongest real plates, a swipeable row on phones, one line on desktop. */
-export function PhotoStrip() {
+/**
+ * "From John's Chef Table": the strongest real plates, a swipeable row on phones, one line on desktop.
+ * `items` is what's on the menu and the specials board right now: a plate that's on it is captioned with
+ * today's name and price, any other plate keeps its name from /data/menu.json.
+ */
+export function PhotoStrip({ items }: { items: MenuItem[] }) {
+  const itemFor = (key: string) => items.find((i) => i.image === key) ?? MENU.categories.flatMap((c) => c.items).find((i) => i.image === key);
   const shots = STRIP.filter((k) => FOOD_PHOTOS[k]);
   return (
     <section aria-labelledby="kit-strip-title" className="kit-strip">
