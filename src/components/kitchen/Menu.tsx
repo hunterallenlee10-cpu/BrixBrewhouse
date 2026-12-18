@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSite } from "@/components/providers/SiteProvider";
-import { MENU, beerById, price, type MenuItem } from "@/lib/data";
+import { beerById, price, type MenuCategory, type MenuItem } from "@/lib/data";
 import { FOOD_PHOTOS, FoodPicture } from "./foodPhotos";
 
 function Item({ item }: { item: MenuItem }) {
@@ -54,16 +54,19 @@ function Feature({ item }: { item: MenuItem }) {
 /**
  * The real menu as an editorial two-column page. The category bar jumps to
  * each section, tracks where you are, and sticks under the nav on phones.
+ * `categories` is the owners' Food Menu sheet when it's connected, else /data/menu.json.
  */
-export function Menu() {
+export function Menu({ categories }: { categories: MenuCategory[] }) {
   const { scrollTo } = useSite();
-  const [active, setActive] = useState(MENU.categories[0].id);
+  const [active, setActive] = useState(categories[0]?.id ?? "");
   const bar = useRef<HTMLDivElement>(null);
   // after a click, hold the chosen category while the page glides there
   const locked = useRef(false);
   const lockTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(lockTimer.current), []);
 
+  // re-watch the sections only when the list of categories itself changes
+  const ids = categories.map((c) => c.id).join(" ");
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -72,12 +75,12 @@ export function Menu() {
       },
       { rootMargin: "-35% 0px -55% 0px" },
     );
-    MENU.categories.forEach((c) => {
-      const el = document.getElementById(`menu-${c.id}`);
+    ids.split(" ").forEach((id) => {
+      const el = document.getElementById(`menu-${id}`);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [ids]);
 
   // keep the active pill visible in the phone's horizontal bar (no page scroll).
   // Skipped on mount: nothing has changed yet, and reading offsets there forces a full layout.
@@ -113,7 +116,7 @@ export function Menu() {
       <div ref={bar} className="kit-catBar">
         <nav aria-label="Menu categories">
           <ul className="kit-catList">
-            {MENU.categories.map((c) => (
+            {categories.map((c) => (
               <li key={c.id}>
                 <a
                   href={`#menu-${c.id}`}
@@ -134,7 +137,7 @@ export function Menu() {
       </div>
 
       <div className="kit-columns">
-        {MENU.categories.map((c) => {
+        {categories.map((c) => {
           const featured = c.items.filter((i) => i.featured);
           return (
             <section key={c.id} id={`menu-${c.id}`} aria-labelledby={`menu-h-${c.id}`} className="kit-category">

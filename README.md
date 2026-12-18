@@ -64,6 +64,22 @@ The site reads rows from row 4 (the header row) down. Rows 1–4 carry a warning
 
 If a re-read fails, the site keeps the last good copy for up to a week. If there's no good copy, it shows `data/taps.json` with an "Ask your bartender for today's pours" line. With no `TAP_SHEET_ID`, it uses `data/taps.json` as before.
 
+## Live food menu and specials (same sheet)
+
+Two more tabs of the same sheet drive the kitchen section. They use `TAP_SHEET_ID`, re-read every minute like the tap list, and need no extra setup.
+
+- **Food Menu** tab → "The menu". Every row whose **Website Status** is `LIVE` shows, grouped by **Category** (categories in the order of their first dish), in **Display Order**, with its Menu Item, Short Website Description and Price. A blank price hides the price.
+- **Chef's Table** tab → the chalkboard's "Today's specials". Every row whose **Website** column is `Live` is listed with its price and description. With none set to Live, the board shows the "Today's special" line from `data/specials.json`.
+
+The sheet has no photo or pairing columns: a dish whose name matches one in `data/menu.json` keeps that file's photo and beer pairing. The soup of the day and Taco Tuesday lines still come from `data/specials.json`.
+
+| Variable | Value |
+|---|---|
+| `MENU_SHEET_TAB` | Optional. Tab name, default `Food Menu`. |
+| `SPECIALS_SHEET_TAB` | Optional. Tab name, default `Chef's Table`. |
+
+If a tab can't be read (renamed, or its header row changed), the site keeps the last good copy for up to a week, then shows `data/menu.json` / `data/specials.json`. A "Publish to web" CSV link in `TAP_SHEET_ID` covers the tap list only; use the sheet's normal link to get these two tabs.
+
 ## Food photos
 
 The real photos live in `assets/food` as received. `node scripts/encode-food.mjs` crops each to 4:5, applies one light warm grade and writes AVIF/WebP sizes to `public/img/food`. Menu items point at a photo with `"image"` in `data/menu.json` (keys in `src/components/kitchen/foodPhotos.tsx`). New items without a confirmed price have `"price": null`, which hides the price.

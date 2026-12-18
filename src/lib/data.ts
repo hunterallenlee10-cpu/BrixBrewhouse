@@ -36,12 +36,13 @@ export const TAPS = taps as unknown as {
 };
 
 export type MenuItem = { name: string; price: number | null; featured?: boolean; detail?: string; pairsWith?: string; image?: string; addon?: boolean };
+export type MenuCategory = { id: string; name: string; items: MenuItem[] };
 export const MENU = menu as unknown as {
   kitchenName: string;
   chef: { name: string; years: number; knownFor: string };
   kitchenHours: string;
   fanFavorite: { beer: string; dish: string; confirm: boolean };
-  categories: { id: string; name: string; items: MenuItem[] }[];
+  categories: MenuCategory[];
 };
 
 /** `tickets`: where to buy tickets (a Square checkout link), for ticketed events */

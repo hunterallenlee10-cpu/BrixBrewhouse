@@ -53,8 +53,8 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-const slug = (s: string) => norm(s).replace(/ /g, "-");
+export const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+export const slug = (s: string) => norm(s).replace(/ /g, "-");
 
 /** "6.2%", "6.2", "0.062" → 6.2. Blank or unreadable → null. */
 export function parseAbv(v: string | undefined): number | null {
@@ -150,7 +150,16 @@ export function beersFromRows(rows: string[][], library: Beer[] = TAPS.beers): B
     .sort((a, b) => (a.tap ?? 0) - (b.tap ?? 0));
 }
 
-class SheetError extends Error {}
+export class SheetError extends Error {}
+
+/** One tab of the sheet as CSV rows. Throws when Google answers with anything but CSV. */
+export async function fetchSheetRows(url: string): Promise<string[][]> {
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  const type = res.headers.get("content-type") ?? "";
+  // a sheet that isn't shared answers with Google's sign-in page, not CSV
+  if (!res.ok || type.includes("text/html")) throw new SheetError(`sheet answered ${res.status} ${type}`);
+  return parseCsv(await res.text());
+}
 
 /**
  * One read of the sheet, cached. It re-reads about once a minute; if a re-read fails it throws, and the
@@ -162,11 +171,7 @@ async function readSheet(url: string): Promise<Beer[]> {
   // stays at 5 minutes: anything shorter would pull the tap list out of the prerendered page.
   cacheLife({ stale: 300, revalidate: 60, expire: 60 * 60 * 24 * 7 });
 
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-  const type = res.headers.get("content-type") ?? "";
-  // a sheet that isn't shared answers with Google's sign-in page, not CSV
-  if (!res.ok || type.includes("text/html")) throw new SheetError(`tap sheet answered ${res.status} ${type}`);
-  const beers = beersFromRows(parseCsv(await res.text()));
+  const beers = beersFromRows(await fetchSheetRows(url));
   if (!beers.length) throw new SheetError("tap sheet has no beers set to Yes / LIVE");
   return beers;
 }

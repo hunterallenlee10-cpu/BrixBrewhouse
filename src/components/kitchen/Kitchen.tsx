@@ -1,12 +1,17 @@
 import { BayLabel } from "@/components/ui/primitives";
 import { MENU } from "@/lib/data";
+import { getLiveMenu, getLiveSpecials } from "@/lib/menuSheet";
 import { Chalkboard } from "./Chalkboard";
 import { Menu } from "./Menu";
 import { PhotoStrip } from "./PhotoStrip";
 
-/** BAY 04. John's Chef Table: the chef, the chalkboard, the real menu. */
-export function Kitchen() {
+/**
+ * BAY 04. John's Chef Table: the chef, the chalkboard, the real menu.
+ * The menu and the day's specials come from the owners' sheet (cached for about a minute), else from /data.
+ */
+export async function Kitchen() {
   const { chef } = MENU;
+  const [{ categories }, specials] = await Promise.all([getLiveMenu(), getLiveSpecials()]);
   return (
     <section id="kitchen" aria-labelledby="kitchen-title" className={`section kit-kitchen`}>
       <div className="wrap">
@@ -40,7 +45,7 @@ export function Kitchen() {
           </div>
 
           <div className="kit-introBoard">
-            <Chalkboard />
+            <Chalkboard specials={specials} />
           </div>
         </div>
 
@@ -52,9 +57,9 @@ export function Kitchen() {
           <p className="mt-2 text-sm text-text-2">A crowd favorite in the press. Ask if it&rsquo;s on today.</p>
         </aside>
 
-        <PhotoStrip />
+        <PhotoStrip items={[...categories.flatMap((c) => c.items), ...specials]} />
 
-        <Menu />
+        <Menu categories={categories} />
       </div>
     </section>
   );

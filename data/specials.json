@@ -1,5 +1,5 @@
 {
-  "_note": "The chalkboard. Replace these lines daily (or wire them to a sheet later).",
+  "_note": "The chalkboard. todaysSpecial shows only when no dish is set to Live on the sheet's Chef's Table tab; the soup and Taco Tuesday lines always come from here.",
   "todaysSpecial": "Ask what's on the board today",
   "soupOfTheDay": "Chef John's soup of the day",
   "soupNote": "Press favorite: creamy chicken buffalo",
