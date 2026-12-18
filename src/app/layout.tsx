@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, Big_Shoulders_Stencil, Caveat, Fraunces, JetBrains_Mono, Manrope } from "next/font/google";
 import { SITE } from "@/lib/site";
 import { HOURS } from "@/lib/hours";
-import { FAQ, MENU } from "@/lib/data";
+import { FAQ, MENU, type MenuCategory } from "@/lib/data";
+import { getLiveMenu } from "@/lib/menuSheet";
 import { FOOD_PHOTOS, photoSrc } from "@/components/kitchen/foodPhotos";
 import "./globals.css";
 
@@ -60,7 +61,8 @@ export const viewport: Viewport = {
 
 const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-const jsonLd = [
+/** Structured data for search engines. `categories` is the menu as shown on the page (the owners' sheet, else /data/menu.json). */
+const jsonLd = (categories: MenuCategory[]) => [
   {
     "@context": "https://schema.org",
     "@type": "Brewery",
@@ -116,7 +118,7 @@ const jsonLd = [
     name: MENU.kitchenName,
     url: `${SITE.url}/#menu`,
     image: `${SITE.url}${photoSrc("guys-burger", 1000, "webp")}`,
-    hasMenuSection: MENU.categories.map((c) => ({
+    hasMenuSection: categories.map((c) => ({
       "@type": "MenuSection",
       name: c.name,
       hasMenuItem: c.items.map((i) => ({
@@ -142,7 +144,8 @@ const jsonLd = [
 
 const fontsReadyScript = `(function(){var d=document.documentElement,done=function(){d.classList.add('fonts-ready')};try{var f=getComputedStyle(d).getPropertyValue('--font-big-shoulders');if(!document.fonts||!f){done();return}document.fonts.load('800 100px '+f).then(done,done);setTimeout(done,2500)}catch(e){done()}})()`;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { categories } = await getLiveMenu();
   return (
     <html
       lang="en"
@@ -151,7 +154,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <link rel="preload" as="image" href="/img/video-poster.webp" fetchPriority="high" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(categories)) }} />
       </head>
       <body>
         {children}
