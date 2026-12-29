@@ -54,11 +54,11 @@ export function monthGrid(ym: string, data: CalendarData): (DayCell | null)[][] 
 }
 
 /**
- * Dated events that sell tickets and haven't happened yet, soonest first.
+ * Dated events that sell tickets (or have sold out) and haven't happened yet, soonest first.
  * `today` ("YYYY-MM-DD") is null before the visitor's date is known: then every ticketed event counts.
  */
-export function upcomingTicketed<E extends CalendarEvent & { date: string }>(events: E[], today: string | null): (E & { tickets: string })[] {
+export function upcomingTicketed<E extends CalendarEvent & { date: string }>(events: E[], today: string | null): E[] {
   return events
-    .filter((e): e is E & { tickets: string } => !!e.tickets && (today === null || e.date >= today))
+    .filter((e) => (!!e.tickets || !!e.soldOut) && (today === null || e.date >= today))
     .sort((a, b) => a.date.localeCompare(b.date));
 }

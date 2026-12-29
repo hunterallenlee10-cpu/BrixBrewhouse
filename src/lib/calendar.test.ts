@@ -38,4 +38,12 @@ describe("calendar", () => {
     expect(upcomingTicketed(events, "2026-12-20").map((e) => e.title)).toEqual(["New Year's Eve Party"]);
     expect(upcomingTicketed(events, "2027-01-01")).toEqual([]);
   });
+  it("keeps sold-out events too, without a ticket link", () => {
+    const events = [
+      { title: "New Year's Bash", date: "2026-12-31", soldOut: true },
+      { title: "Trivia", date: "2026-12-17" },
+    ];
+    expect(upcomingTicketed(events, "2026-12-29").map((e) => e.title)).toEqual(["New Year's Bash"]);
+    expect(upcomingTicketed(events, "2027-01-01")).toEqual([]);
+  });
 });

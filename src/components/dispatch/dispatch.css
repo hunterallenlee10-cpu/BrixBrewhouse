@@ -127,6 +127,15 @@
 .cal-chipTickets:hover {
   background: var(--pour-gold-hi);
 }
+.cal-chipSoldOut {
+  display: inline-flex;
+  margin-top: 0.3rem;
+  padding: 0.15rem 0.35rem;
+  border: 1px solid rgb(242 242 242 / 0.55);
+  color: var(--foam);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
 
 /* ---------- a ticket for a ticketed event: the event, a perforation, the stub ---------- */
 .tkt {
@@ -173,6 +182,17 @@
 }
 .tkt-date {
   display: none;
+}
+/* a rubber stamp where the buy button would be */
+.tkt-soldOut {
+  justify-self: center;
+  padding: 0.35rem 1.1rem 0.2rem;
+  border: 3px solid var(--foam);
+  color: var(--foam);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  transform: rotate(-4deg);
 }
 @media (min-width: 768px) {
   .tkt {

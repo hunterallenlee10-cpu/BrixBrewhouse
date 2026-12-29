@@ -45,8 +45,11 @@ export const MENU = menu as unknown as {
   categories: MenuCategory[];
 };
 
-/** `tickets`: where to buy tickets (a Square checkout link), for ticketed events */
-export type CalendarEvent = { title: string; time?: string; tickets?: string };
+/**
+ * `tickets`: where to buy tickets (a Square checkout link), for ticketed events.
+ * `soldOut`: the event is sold out; it says so instead of offering tickets.
+ */
+export type CalendarEvent = { title: string; time?: string; tickets?: string; soldOut?: boolean };
 export const EVENTS = events as {
   /** YYYY-MM the calendar opens on before the visitor's own date is known */
   month: string;
