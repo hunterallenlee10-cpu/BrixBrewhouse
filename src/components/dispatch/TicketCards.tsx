@@ -18,7 +18,8 @@ const stubDate = (date: string) => {
 /**
  * A ticket for each event in /data/events.json that has a `tickets` link and
  * hasn't happened yet, torn along a perforation: the event on the left, the
- * date and the way to buy on the stub. Nothing shows once the date has passed.
+ * date and the way to buy on the stub. A sold-out event keeps its card, stamped
+ * Sold out, with no way to buy. Nothing shows once the date has passed.
  */
 export function TicketCards() {
   const today = useBreweryToday();
@@ -34,7 +35,7 @@ export function TicketCards() {
             <div className="tkt-main">
               <p className="t-mono flex items-center gap-2 text-[0.7rem] text-gold-hi">
                 <Ticket aria-hidden size={16} weight="fill" />
-                Tickets on sale now
+                {e.soldOut ? "Sold out" : "Tickets on sale now"}
               </p>
               <h3 className="t-display mt-3 text-[clamp(2.4rem,5.4vw,4.6rem)] leading-[0.9] text-foam">{e.title}</h3>
               <p className="t-mono mt-4 text-[0.72rem] text-text-2">
@@ -49,18 +50,24 @@ export function TicketCards() {
                   {when.month} {when.day}
                 </span>
               </p>
-              <a
-                href={e.tickets}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="cap"
-                className="t-mono inline-flex h-14 w-full items-center justify-center gap-2.5 bg-gold px-5 text-[0.78rem] font-bold text-black transition-colors hover:bg-gold-hi"
-              >
-                Get tickets
-                <ArrowUpRight aria-hidden size={18} weight="bold" />
-                <span className="sr-only">for {e.title} (opens Square checkout in a new tab)</span>
-              </a>
-              <p className="t-mono text-center text-[0.6rem] text-text-3">Secure checkout by Square</p>
+              {e.soldOut || !e.tickets ? (
+                <p className="tkt-soldOut t-stencil">Sold out</p>
+              ) : (
+                <>
+                  <a
+                    href={e.tickets}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="cap"
+                    className="t-mono inline-flex h-14 w-full items-center justify-center gap-2.5 bg-gold px-5 text-[0.78rem] font-bold text-black transition-colors hover:bg-gold-hi"
+                  >
+                    Get tickets
+                    <ArrowUpRight aria-hidden size={18} weight="bold" />
+                    <span className="sr-only">for {e.title} (opens Square checkout in a new tab)</span>
+                  </a>
+                  <p className="t-mono text-center text-[0.6rem] text-text-3">Secure checkout by Square</p>
+                </>
+              )}
             </div>
           </li>
         );

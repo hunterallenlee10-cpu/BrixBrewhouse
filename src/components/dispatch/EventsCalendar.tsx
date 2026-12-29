@@ -87,7 +87,9 @@ export function EventsCalendar() {
                               <li key={e.title} className="cal-chip">
                                 <span className="cal-chipTitle">{e.title}</span>
                                 {e.time ? <span className="t-mono cal-chipTime">{e.time}</span> : null}
-                                {e.tickets && !past ? (
+                                {e.soldOut && !past ? (
+                                  <span className="t-mono cal-chipSoldOut">Sold out</span>
+                                ) : e.tickets && !past ? (
                                   <a href={e.tickets} target="_blank" rel="noopener noreferrer" className="t-mono cal-chipTickets">
                                     Tickets
                                     <ArrowUpRight aria-hidden size={12} weight="bold" />
@@ -133,7 +135,9 @@ function Agenda({ when, event, past }: { when: string; event: CalendarEvent; pas
         </p>
         <p className="t-display mt-1 text-[1.6rem] leading-none text-foam">{event.title}</p>
       </div>
-      {event.tickets && !past ? (
+      {event.soldOut && !past ? (
+        <span className="t-mono inline-flex h-11 shrink-0 items-center border border-foam/55 px-3.5 text-[0.68rem] font-bold text-foam">Sold out</span>
+      ) : event.tickets && !past ? (
         <a
           href={event.tickets}
           target="_blank"
